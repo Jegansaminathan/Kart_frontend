@@ -16,6 +16,7 @@ const init = {
   authModal: null, // null | 'login' | 'register'
   adminOpen: false,
   pendingProductId: null, // product._id waiting to be added after login
+  pendingEditProduct: null, // product object to edit in admin panel
   toast: null, // { msg, type }
 };
 
@@ -53,6 +54,10 @@ function reducer(state, action) {
         ...state,
         toast: { msg: action.msg, type: action.toastType || "info" },
       };
+    case "SET_PENDING_EDIT":
+      return { ...state, pendingEditProduct: action.product };
+    case "CLEAR_PENDING_EDIT":
+      return { ...state, pendingEditProduct: null };
     case "CLEAR_TOAST":
       return { ...state, toast: null };
     default:

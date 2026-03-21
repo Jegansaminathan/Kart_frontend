@@ -26,8 +26,8 @@ export default function ProductCard({ product, onClick }) {
     // Logged in → call protected route (logs view interaction), open detail modal
     api
       .getProductById(product._id)
-      .then((res) => onClick?.(res.product || product))
-      .catch(() => onClick?.(product)); // fallback to card data on network error
+      .then((res) => onClick?.(res.product || product, isAdmin))
+      .catch(() => onClick?.(product, isAdmin)); // fallback to card data on network error
   }
 
   // ── Add to cart ──────────────────────────────────────────────────────────
